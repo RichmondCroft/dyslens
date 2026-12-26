@@ -22,9 +22,10 @@ export const getRootContainer = () => {
 const Overlay = () => {
   const [overlaySettings, setOverlaySettings] = useState(null);
 
-  function handleOnStorageChange(changes, _areaName) {
+  function handleOnStorageChange(changes, areaName) {
+    if (areaName !== 'sync' || !changes.appState) return;
     const newState = changes.appState.newValue;
-    setOverlaySettings(newState.overlay);
+    setOverlaySettings(newState?.overlay);
   }
 
   useEffect(() => {

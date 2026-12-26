@@ -25,9 +25,11 @@ const DraggableComponent = () => {
   const [lineFocusSettings, setLineFocusSettings] = useState(null);
   const ref = useRef<HTMLDivElement>()
 
-  function handleOnStorageChange(changes, _areaName) {
+  function handleOnStorageChange(changes, areaName) {
+    if (areaName !== 'sync' || !changes.appState) return;
     const newState = changes.appState.newValue;
-    setLineFocusSettings(newState.lineFocus);
+    if (!newState?.lineFocus?.enabled) setPressed(false);
+    setLineFocusSettings(newState?.lineFocus);
   }
 
   useEffect(() => {
