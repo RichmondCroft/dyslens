@@ -38,16 +38,17 @@ function removeTextStyles() {
 }
 
 function handleOnStorageChange(changes, areaName) {
-  const newState = changes.appState.newValue;
-  const oldState = changes.appState.oldValue;
+  if (areaName !== 'sync' || !changes.appState) return;
+  const text = changes.appState.newValue?.text;
+  const previous = changes.appState.oldValue?.text;
 
   if (
-    newState.text.enabled !== oldState.text.enabled ||
-    newState.text.fontFamily !== oldState.text.fontFamily ||
-    newState.text.textColor !== oldState.text.textColor
+    text?.enabled !== previous?.enabled ||
+    text?.fontFamily !== previous?.fontFamily ||
+    text?.textColor !== previous?.textColor
   ) {
     removeTextStyles();
-    addTextStyles(newState.text);
+    if (text) addTextStyles(text);
   }
 }
 
