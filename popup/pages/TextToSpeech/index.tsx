@@ -46,7 +46,7 @@ export default function TextToSpeech() {
             ...appData,
             textToSpeech: {
                 ...appData.textToSpeech,
-                pitch: pitch
+                pitch: newValue
             }
         })
     }
@@ -61,7 +61,7 @@ export default function TextToSpeech() {
             ...appData,
             textToSpeech: {
                 ...appData.textToSpeech,
-                rate: rate
+                rate: newValue
             }
         })
     }
@@ -76,7 +76,7 @@ export default function TextToSpeech() {
             ...appData,
             textToSpeech: {
                 ...appData.textToSpeech,
-                volume: volume
+                volume: newValue
             }
         })
     }
