@@ -38,7 +38,7 @@ export default function OverlayTint() {
       ...appData,
       overlay: {
         ...appData.overlay,
-        opacity: opacity
+        opacity: newValue
       }
     })
   }
